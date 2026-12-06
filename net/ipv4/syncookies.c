@@ -259,7 +259,7 @@ bool cookie_timestamp_decode(const struct net *net,
 	tcp_opt->wscale_ok = 1;
 	tcp_opt->snd_wscale = options & TS_OPT_WSCALE_MASK;
 
-	return READ_ONCE(net->ipv4.sysctl_tcp_window_scaling) != 0;
+	return CONFIG_SYSCTL_TCP_WINDOW_SCALING != 0;
 }
 
 static int cookie_tcp_reqsk_init(struct sock *sk, struct sk_buff *skb,

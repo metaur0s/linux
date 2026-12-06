@@ -205,4 +205,28 @@ config   SYSCTL_TCP_SACK
     int "SYSCTL_TCP_SACK"
     default 1
 
+config   SYSCTL_TCP_DSACK
+    int "SYSCTL_TCP_DSACK"
+    default 1
+
+config   SYSCTL_TCP_EARLY_RETRANS
+    int "SYSCTL_TCP_EARLY_RETRANS"
+    default 3
+
+config   SYSCTL_TCP_AUTOCORKING
+    int "SYSCTL_TCP_AUTOCORKING"
+    default 1
+
+config   SYSCTL_TCP_TW_REUSE
+    int "SYSCTL_TCP_TW_REUSE"
+    default 2
+
+config   SYSCTL_TCP_TW_REUSE_DELAY
+    int "SYSCTL_TCP_TW_REUSE_DELAY"
+    default 1000
+
+config   SYSCTL_TCP_WINDOW_SCALING
+    int "SYSCTL_TCP_WINDOW_SCALING"
+    default 1
+
 endmenu

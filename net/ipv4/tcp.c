@@ -728,7 +728,7 @@ static bool tcp_should_autocork(struct sock *sk, struct sk_buff *skb,
 				int size_goal)
 {
 	return skb->len < size_goal &&
-	       READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_autocorking) &&
+	       CONFIG_SYSCTL_TCP_AUTOCORKING &&
 	       !tcp_rtx_queue_empty(sk) &&
 	       refcount_read(&sk->sk_wmem_alloc) > skb->truesize &&
 	       tcp_skb_can_collapse_to(skb);

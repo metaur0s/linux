@@ -12671,7 +12671,7 @@ __bpf_kfunc int bpf_sk_assign_tcp_reqsk(struct __sk_buff *s, struct sock *sk,
 		return -EINVAL;
 
 	if (attrs->wscale_ok) {
-		if (!READ_ONCE(net->ipv4.sysctl_tcp_window_scaling))
+		if (!CONFIG_SYSCTL_TCP_WINDOW_SCALING)
 			return -EINVAL;
 
 		if (attrs->snd_wscale > TCP_MAX_WSCALE ||

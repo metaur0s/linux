@@ -62,10 +62,8 @@ struct netns_ipv4 {
 
 	/* TX readonly hotpath cache lines */
 	__cacheline_group_begin(netns_ipv4_read_tx);
-	u8 sysctl_tcp_early_retrans;
 	u8 sysctl_tcp_tso_win_divisor;
 	u8 sysctl_tcp_tso_rtt_log;
-	u8 sysctl_tcp_autocorking;
 	int sysctl_tcp_min_snd_mss;
 	unsigned int sysctl_tcp_notsent_lowat;
 	int sysctl_tcp_limit_output_bytes;
@@ -174,12 +172,8 @@ struct netns_ipv4 {
 	u8 sysctl_tcp_backlog_ack_defer;
 	u8 sysctl_tcp_pingpong_thresh;
 
-	u8 sysctl_tcp_tw_reuse;
-	unsigned int sysctl_tcp_tw_reuse_delay;
-	u8 sysctl_tcp_window_scaling;
 	int sysctl_tcp_rto_min_us;
 	int sysctl_tcp_rto_max_ms;
-	u8 sysctl_tcp_dsack;
 	u8 sysctl_tcp_app_win;
 	int sysctl_tcp_challenge_ack_limit;
 	int sysctl_tcp_invalid_ratelimit;
