@@ -44,7 +44,7 @@ static inline uint gid_of_nid (const uint nid) {
     return GWS_N;
 }
 
-static ssize_t __cold_as_ice __optimize_size cmd (struct file *file, const char* buff, size_t size, loff_t *ppos) {
+static ssize_t __cold_as_ice __optimize_size cmd (struct file *file, char* buff, size_t size, loff_t *ppos) {
 
     // DESCONSIDERA O \0 COLOCADO PELO KERNEL
     size -= 1;
