@@ -164,9 +164,6 @@ static void bpf_skops_parse_hdr(struct sock *sk, struct sk_buff *skb)
 	 */
 	switch (sk->sk_state) {
 	case TCP_SYN_RECV:
-		if (rcu_access_pointer(tp->fastopen_rsk))
-			break;
-		fallthrough;
 	case TCP_SYN_SENT:
 	case TCP_LISTEN:
 		return;
@@ -227,9 +224,6 @@ static void bpf_tcp_ops_parse_hdr(struct sock *sk, struct sk_buff *skb)
 
 	switch (sk->sk_state) {
 	case TCP_SYN_RECV:
-		if (rcu_access_pointer(tp->fastopen_rsk))
-			break;
-		fallthrough;
 	case TCP_SYN_SENT:
 	case TCP_LISTEN:
 		return;
