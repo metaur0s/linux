@@ -46,9 +46,6 @@ static inline uint gid_of_nid (const uint nid) {
 
 static ssize_t __cold_as_ice __optimize_size cmd (struct file *file, char* buff, size_t size, loff_t *ppos) {
 
-    // DESCONSIDERA O \0 COLOCADO PELO KERNEL
-    size -= 1;
-
     // TODO:
 //    *ppos += size;
 
