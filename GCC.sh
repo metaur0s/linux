@@ -3,24 +3,19 @@
 set -e
 set -u
 
-GCC_MAX_GCE_MEMORY=865536
-GCC_DSE_MAX_OBJECT_SIZE=1024
-GCC_DSE_MAX_ALIAS_QUERIES_PER_STORE=8000
-GCC_MAX_PENDING_LIST_LENGTH=64
-
 CC_PARAMS=(
-    --param max-pending-list-length=$((GCC_MAX_PENDING_LIST_LENGTH*1))
-    --param max-gcse-memory=$((GCC_MAX_GCE_MEMORY*1))
-    --param max-modulo-backtrack-attempts=8000
-    --param max-stores-to-merge=20000
-    --param max-store-chains-to-track=10000
+    --param max-pending-list-length=512 #256
+    --param max-gcse-memory=2097152
+    --param max-modulo-backtrack-attempts=8192
+    --param max-store-chains-to-track=16384
     --param max-stores-to-track=20000
-    --param dse-max-object-size=$((GCC_DSE_MAX_OBJECT_SIZE*1))
-    --param dse-max-alias-queries-per-store=$((GCC_DSE_MAX_ALIAS_QUERIES_PER_STORE*1))
-    --param vect-max-layout-candidates=8000
-    --param vect-max-version-for-alignment-checks=8000
-    --param max-iterations-to-track=20000
-    --param tracer-max-code-growth=200
+    --param max-stores-to-merge=20000
+    --param dse-max-object-size=4096 # Because local stack objects almost never exceed 2048 bytes—let alone 4096 bytes
+    --param dse-max-alias-queries-per-store=32768
+    --param vect-max-layout-candidates=8192
+  # --param vect-max-version-for-alignment-checks=8
+    --param max-iterations-to-track=22000
+    --param tracer-max-code-growth=300
 )
 
 case "$(pwd) ${*}" in
@@ -39,25 +34,26 @@ case "$(pwd) ${*}" in
     # drivers/net/wireless/realtek
     *maple*|*net/core/dev*|*net/core/skbuff*|*net/core/fib_rules*|*net/ipv*|*lib/zstd*|*drivers/net/ethernet/realtek*|*drivers/net/wireless/realtek*|*drivers/net/xgw*|*wireguard*|*crypto/*)
         CC_PARAMS=(
-            --param max-pending-list-length=$((GCC_MAX_PENDING_LIST_LENGTH*4))
-            --param max-gcse-memory=$((GCC_MAX_GCE_MEMORY*2))
+            --param max-pending-list-length=512 #256
+            --param max-gcse-memory=2097152
             --param max-modulo-backtrack-attempts=32768
-            --param max-stores-to-merge=32768
             --param max-store-chains-to-track=32768
             --param max-stores-to-track=88000
-            --param dse-max-object-size=$((GCC_DSE_MAX_OBJECT_SIZE*4))
-            --param dse-max-alias-queries-per-store=$((GCC_DSE_MAX_ALIAS_QUERIES_PER_STORE*8))
+            --param max-stores-to-merge=32768
+            --param dse-max-object-size=4096
+            --param dse-max-alias-queries-per-store=32768
             --param vect-max-layout-candidates=88000
-            --param vect-max-version-for-alignment-checks=32768
+          # --param vect-max-version-for-alignment-checks=8
             --param max-iterations-to-track=32768
-            --param tracer-max-code-growth=10000 # 100x
+            --param tracer-max-code-growth=1000
             --param max-inline-insns-single=65536
-            --param inline-unit-growth=8192
-            --param ipa-cp-unit-growth=50
+            --param inline-unit-growth=50 #8192
+            #  gcc --help=params
+            #--param ipa-cp-unit-growth=50
             # --param ipcp-unit-growth=50 # The default value is 10 which limits unit growth to 1.1 times the original size.
         )
-	;;
-    
+    ;;
+
 esac
 
 #
