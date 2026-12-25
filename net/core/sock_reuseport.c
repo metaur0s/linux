@@ -486,7 +486,7 @@ void reuseport_stop_listen_sock(struct sock *sk)
 		prog = rcu_dereference_protected(reuse->prog,
 						 lockdep_is_held(&reuseport_lock));
 
-		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req) ||
+		if (CONFIG_SYSCTL_TCP_MIGRATE_REQ ||
 		    reuseport_is_migration_prog(prog)) {
 			/* Migration capable, move sk from the listening section
 			 * to the closed section.
@@ -658,7 +658,7 @@ struct sock *reuseport_migrate_sock(struct sock *sk,
 	hash = migrating_sk->sk_hash;
 	prog = rcu_dereference(reuse->prog);
 	if (!reuseport_is_migration_prog(prog)) {
-		if (READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_migrate_req))
+		if (CONFIG_SYSCTL_TCP_MIGRATE_REQ)
 			goto select_by_hash;
 		goto failure;
 	}
