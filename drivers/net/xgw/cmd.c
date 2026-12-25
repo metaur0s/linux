@@ -27,7 +27,6 @@
 
 #define        _CMD_ERR(x)   e = ___JOIN(CMD_ERR_, x) - 200
 #define         CMD_ERR(x) { e = ___JOIN(CMD_ERR_, x) - 200; goto failed;         }
-#define    FREE_CMD_ERR(x) { e = ___JOIN(CMD_ERR_, x) - 200; goto failed_free;    }
 #define NOTHING_CMD_ERR(x) { e = ___JOIN(CMD_ERR_, x) - 200; goto failed_nothing; }
 #define     CMD_SUCCESS()                                    goto failed
 
@@ -45,7 +44,10 @@ static inline uint gid_of_nid (const uint nid) {
     return GWS_N;
 }
 
-static ssize_t __cold_as_ice __optimize_size cmd (struct file *file, const char __user *ubuf, size_t size, loff_t *ppos) {
+static ssize_t __cold_as_ice __optimize_size cmd (struct file *file, const char* buff, size_t size, loff_t *ppos) {
+
+    // DESCONSIDERA O \0 COLOCADO PELO KERNEL
+    size -= 1;
 
     // TODO:
 //    *ppos += size;
@@ -62,14 +64,6 @@ static ssize_t __cold_as_ice __optimize_size cmd (struct file *file, const char 
     if (size < CMD_TOTAL_SIZE_MIN ||
         size > CMD_TOTAL_SIZE_MAX)
         NOTHING_CMD_ERR(INVALID_CMD_SIZE);
-
-    void* const buff = kmalloc(size, GFP_NOWAIT);
-
-    if (buff == NULL)
-        NOTHING_CMD_ERR(ALLOC_CMD);
-
-    if (copy_from_user(buff, ubuf, size))
-        FREE_CMD_ERR(COPY_CMD);
 
     const void* cmd = buff;
 
@@ -1308,9 +1302,6 @@ failed:
 
     // UNLOCK
     spin_unlock_irqrestore(&xlock, iflags);
-
-failed_free:
-    kfree(buff);
 
 failed_nothing:
 

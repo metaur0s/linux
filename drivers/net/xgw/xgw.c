@@ -3558,7 +3558,8 @@ static void __optimize_size stats_print (void) {
 // e nem crar um que seja o self
 
 static struct proc_ops xgwProcOps = {
-    .proc_write = cmd,
+    .proc_write_buf = cmd,
+    .proc_write_size = CMD_TOTAL_SIZE_MAX + 1, // TODO: NEED THIS +1 FOR THE \0 PUT BY KERNEL
 };
 
 static int __optimize_size dev_up (net_device_s* const dev) {
