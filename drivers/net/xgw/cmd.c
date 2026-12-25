@@ -77,25 +77,25 @@ static ssize_t __cold_as_ice __optimize_size cmd (struct file *file, const char*
 #endif
 
     if (cmdSizes[C] > size)
-        FREE_CMD_ERR(INVALID_CMD_SIZE);
+        NOTHING_CMD_ERR(INVALID_CMD_SIZE);
 
     CMD_CONSUMED(CODE);
 
     if (C_USE_NID(C)) {
         if ((nid = *CMD_VALUE(NODE_ID)) >= NODES_N)
-            FREE_CMD_ERR(INVALID_NID);
+            NOTHING_CMD_ERR(INVALID_NID);
         CMD_CONSUMED(NODE_ID);
     }
 
     if (C_USE_PID(C)) {
         if ((pid = *CMD_VALUE(PATH_ID)) >= PATHS_N)
-            FREE_CMD_ERR(INVALID_PID);
+            NOTHING_CMD_ERR(INVALID_PID);
         CMD_CONSUMED(PATH_ID);
     }
 
     if (C_USE_PORTS(C)) {
         if (size % sizeof(u16))
-            FREE_CMD_ERR(INVALID_CMD_SIZE);
+            NOTHING_CMD_ERR(INVALID_CMD_SIZE);
         portsN = size / sizeof(u16);
         // NOTE: NAO ESTA USANDO CMD_CONSUME() POIS DEPOIS DESTE NÃO VAI LER MAIS NADA
     }
